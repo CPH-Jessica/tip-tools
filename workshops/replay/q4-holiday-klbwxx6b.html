@@ -5,7 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Q4 Workshop — Your Private Page | The Invisible Pen</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 34 34%22%3E%3Ccircle cx=%2217%22 cy=%2217%22 r=%2216%22 fill=%22none%22 stroke=%22%230e6b66%22 stroke-width=%222%22/%3E%3Cpath d=%22M17 6 L21 20 L17 26 L13 20 Z%22 fill=%22%230e6b66%22/%3E%3Ccircle cx=%2217%22 cy=%2219%22 r=%221.8%22 fill=%22%23d3b356%22/%3E%3C/svg%3E">
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../../assets/favicon-192.png">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
 <style>*{margin:0;padding:0;box-sizing:border-box}img{max-width:100%}</style>
 </head>
 <body>
@@ -47,16 +49,17 @@
     font-size: 0.72rem; font-weight: 600; letter-spacing: 0.14em;
     text-transform: uppercase; color: var(--gold);
   }
-  .wrap { max-width: 56rem; margin: 0 auto; padding: 0 1.5rem; }
+  .wrap { max-width: 56rem; margin: 0 auto; padding-inline: 1.5rem; }
   a { color: var(--teal); }
 
   header { border-bottom: 1px solid var(--sand); background: var(--paper); }
-  .nav { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; padding: 1.1rem 0; flex-wrap: wrap; }
+  .nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem 1.5rem; padding-block: 0.9rem; flex-wrap: wrap; }
   .brand {
     display: flex; align-items: center; gap: 0.65rem;
     font-style: italic; font-size: 1.35rem; color: var(--teal);
     text-decoration: none; letter-spacing: 0.01em;
   }
+  .brand img { display: block; width: 52px; height: 52px; }
   .privtag {
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     font-size: 0.7rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
@@ -64,7 +67,7 @@
     padding: 0.3rem 0.85rem; border-radius: 999px;
   }
 
-  .hero { padding: 3.6rem 0 2.4rem; }
+  .hero { padding-block: 3.6rem 2.4rem; }
   .hero h1 {
     font-size: clamp(2rem, 5vw, 3rem); font-weight: 400; font-style: italic;
     line-height: 1.15; text-wrap: balance; margin: 1rem 0 1.2rem; color: var(--teal-deep);
@@ -91,7 +94,7 @@
     font-size: 0.85rem; color: var(--taupe); margin-bottom: 2rem;
   }
 
-  section { padding: 2.6rem 0; }
+  section { padding-block: 2.6rem; }
   h2.section-title { font-style: italic; font-weight: 400; font-size: 1.7rem; margin: 0.5rem 0 0.8rem; text-wrap: balance; color: var(--teal-deep); }
 
   .chapters { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; margin-top: 1.4rem; }
@@ -129,7 +132,7 @@
   }
   .btn:hover { background: var(--gold); color: #16302e; }
 
-  footer { padding: 2.2rem 0 2.8rem; color: var(--taupe); font-size: 0.88rem; border-top: 1px solid var(--sand); }
+  footer { padding-block: 2.2rem 2.8rem; color: var(--taupe); font-size: 0.88rem; border-top: 1px solid var(--sand); }
   footer .foot { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
   footer a { color: var(--taupe); }
 </style>
@@ -137,11 +140,7 @@
 <header>
   <div class="wrap nav">
     <a class="brand" href="https://www.theinvisiblepen.com/" aria-label="The Invisible Pen — home">
-      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
-        <circle cx="17" cy="17" r="16" fill="none" stroke="currentColor" stroke-width="1.5"/>
-        <path d="M17 6 L21 20 L17 26 L13 20 Z" fill="currentColor"/>
-        <circle cx="17" cy="19" r="1.8" fill="#d3b356"/>
-      </svg>
+      <img src="../../assets/tip-logo-160.webp" width="52" height="52" alt="">
       The Invisible Pen
     </a>
     <span class="privtag">🔑 Private page — for workshop signups</span>

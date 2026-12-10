@@ -10,7 +10,14 @@
 <meta property="og:description" content="Teach AI to write like you. Community, classes, coaching, and genre-expert writing tools for romance authors.">
 <meta property="og:url" content="https://www.theinvisiblepen.com/">
 <meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 34 34%22%3E%3Ccircle cx=%2217%22 cy=%2217%22 r=%2216%22 fill=%22none%22 stroke=%22%230e6b66%22 stroke-width=%222%22/%3E%3Cpath d=%22M17 6 L21 20 L17 26 L13 20 Z%22 fill=%22%230e6b66%22/%3E%3Ccircle cx=%2217%22 cy=%2219%22 r=%221.8%22 fill=%22%23d3b356%22/%3E%3C/svg%3E">
+<meta property="og:image" content="https://www.theinvisiblepen.com/assets/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Invisible Pen seal — AI Writing Secrets, From Prompt to Publication">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <style>*{margin:0;padding:0;box-sizing:border-box}img{max-width:100%}</style>
 </head>
 <body>
@@ -101,7 +108,8 @@
     color: var(--gold);
   }
 
-  .wrap { max-width: 68rem; margin: 0 auto; padding: 0 1.5rem; }
+  /* .wrap owns side padding only; sections own vertical padding only — so they never cancel each other */
+  .wrap { max-width: 68rem; margin: 0 auto; padding-inline: 1.5rem; }
 
   a { color: var(--teal); }
   a:focus-visible, .btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
@@ -113,15 +121,15 @@
   }
   .nav {
     display: flex; align-items: center; justify-content: space-between;
-    gap: 1.5rem; padding: 1.1rem 0; flex-wrap: wrap;
+    gap: 1rem 1.5rem; padding-block: 0.9rem; flex-wrap: wrap;
   }
   .brand {
-    display: flex; align-items: center; gap: 0.65rem;
+    display: flex; align-items: center; gap: 0.7rem;
     font-style: italic; font-size: 1.35rem; color: var(--teal);
     text-decoration: none; letter-spacing: 0.01em;
   }
-  .brand svg { display: block; }
-  .nav-links { display: flex; gap: 1.6rem; flex-wrap: wrap; }
+  .brand img { display: block; width: 52px; height: 52px; }
+  .nav-links { display: flex; gap: 0.55rem 1.5rem; flex-wrap: wrap; }
   .nav-links a {
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     font-size: 0.85rem; color: var(--ink-soft); text-decoration: none;
@@ -129,7 +137,19 @@
   .nav-links a:hover { color: var(--teal); }
 
   /* Hero */
-  .hero { padding: 5rem 0 4rem; }
+  .hero {
+    padding-block: 4.5rem 4rem;
+    display: grid; grid-template-columns: minmax(0, 1fr) auto;
+    gap: 3rem; align-items: center;
+  }
+  .hero-badge img {
+    display: block; width: clamp(240px, 27vw, 330px); height: auto;
+    filter: drop-shadow(0 8px 18px rgba(14, 107, 102, 0.12));
+  }
+  @media (max-width: 760px) {
+    .hero { grid-template-columns: 1fr; padding-block: 3rem; }
+    .hero-badge { display: none; }   /* the header already carries the logo on phones */
+  }
   .hero h1 {
     font-size: clamp(2.4rem, 6vw, 4.2rem);
     font-weight: 400; font-style: italic;
@@ -167,7 +187,7 @@
   .btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
 
   /* Video */
-  .video-section { padding: 0 0 4.5rem; }
+  .video-section { padding-block: 0 4.5rem; }
   .video-frame {
     position: relative; aspect-ratio: 16 / 9; max-width: 52rem;
     background: var(--paper-warm); border: 1px solid var(--sand); border-radius: 4px;
@@ -191,14 +211,14 @@
 
   /* Problem section */
   .problem { background: var(--paper-warm); border-top: 1px solid var(--sand); border-bottom: 1px solid var(--sand); }
-  .problem-inner { padding: 4.5rem 0; display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
+  .problem-inner { padding-block: 4.5rem; display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
   @media (max-width: 720px) { .problem-inner { grid-template-columns: 1fr; } }
   .problem h2 { font-style: italic; font-weight: 400; font-size: 1.9rem; line-height: 1.25; text-wrap: balance; margin-top: 0.6rem; color: var(--teal-deep); }
   .problem p { color: var(--ink-soft); }
   .problem p + p { margin-top: 1rem; }
 
   /* Sections */
-  section { padding: 4.5rem 0; }
+  section { padding-block: 4.5rem; }
   h2.section-title { font-style: italic; font-weight: 400; font-size: 2rem; margin: 0.6rem 0 0.8rem; text-wrap: balance; color: var(--teal-deep); }
   .section-sub { color: var(--taupe); max-width: 38rem; margin-bottom: 2.5rem; }
 
@@ -230,11 +250,25 @@
   .tool a:hover { text-decoration: underline; }
 
   /* About */
-  .about-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 3rem; align-items: start; }
-  @media (max-width: 720px) { .about-grid { grid-template-columns: 1fr; } }
+  .about-grid {
+    display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: clamp(2.5rem, 5vw, 4.5rem); align-items: center;
+  }
+  @media (max-width: 760px) { .about-grid { grid-template-columns: 1fr; } }
+  /* portrait with a thin gold frame offset behind it, echoing the gold ring in the logo */
+  .portrait { position: relative; max-width: 380px; margin: 0 14px 14px 0; }
+  .portrait::before {
+    content: ""; position: absolute; inset: 14px -14px -14px 14px;
+    border: 1.5px solid var(--gold); border-radius: 3px;
+  }
+  .portrait img {
+    position: relative; display: block; width: 100%; height: auto;
+    border-radius: 3px; box-shadow: var(--shadow);
+  }
   .about p + p { margin-top: 1rem; }
   .about p { color: var(--ink-soft); }
   .pullquote {
+    margin-top: 1.8rem;
     border-left: 3px solid var(--gold); padding: 0.4rem 0 0.4rem 1.4rem;
     font-style: italic; font-size: 1.25rem; line-height: 1.5; color: var(--teal-deep);
   }
@@ -271,12 +305,7 @@
 <header>
   <div class="wrap nav">
     <a class="brand" href="#top" aria-label="The Invisible Pen — home">
-      <!-- PLACEHOLDER logo mark: swap for your real logo file -->
-      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
-        <circle cx="17" cy="17" r="16" fill="none" stroke="currentColor" stroke-width="1.5"/>
-        <path d="M17 6 L21 20 L17 26 L13 20 Z" fill="currentColor"/>
-        <circle cx="17" cy="19" r="1.8" fill="#d3b356"/>
-      </svg>
+      <img src="assets/tip-logo-160.webp" width="52" height="52" alt="">
       The Invisible Pen
     </a>
     <nav class="nav-links" aria-label="Main">
@@ -291,12 +320,17 @@
 </header>
 
 <div class="wrap hero" id="top">
-  <span class="label">AI writing coaching for romance authors</span>
-  <h1>Teach AI to write like <span class="stroke">you<svg viewBox="0 0 120 20" aria-hidden="true"><path d="M4 12 C 30 4, 60 16, 88 8 S 112 10, 116 9"/></svg></span>.</h1>
-  <p class="lede">Not some generic romance robot. The Invisible Pen is a community for authors who are done experimenting alone — real prompts, real outputs, real feedback, and direction tailored to where you are right now.</p>
-  <div class="cta-row">
-    <a class="btn btn-primary" href="https://www.skool.com/the-invisible-pen">Join the community</a>
-    <a class="btn btn-ghost" href="https://theinvisiblepen.substack.com/">Read the Substack</a>
+  <div class="hero-copy">
+    <span class="label">AI writing coaching for romance authors</span>
+    <h1>Teach AI to write like <span class="stroke">you<svg viewBox="0 0 120 20" aria-hidden="true"><path d="M4 12 C 30 4, 60 16, 88 8 S 112 10, 116 9"/></svg></span>.</h1>
+    <p class="lede">Not some generic romance robot. The Invisible Pen is a community for authors who are done experimenting alone — real prompts, real outputs, real feedback, and direction tailored to where you are right now.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="https://www.skool.com/the-invisible-pen">Join the community</a>
+      <a class="btn btn-ghost" href="https://theinvisiblepen.substack.com/">Read the Substack</a>
+    </div>
+  </div>
+  <div class="hero-badge">
+    <img src="assets/tip-logo-720.webp" width="330" height="330" alt="The Invisible Pen seal: AI Writing Secrets, Human Creativity Accelerated — From Prompt to Publication">
   </div>
 </div>
 
@@ -381,14 +415,17 @@
 </div>
 
 <section class="wrap about" id="about">
-  <span class="label">About</span>
   <div class="about-grid">
-    <div>
+    <figure class="portrait">
+      <img src="assets/jessica-waldron.jpg" width="720" height="900" alt="Jessica Waldron, founder of The Invisible Pen" loading="lazy" decoding="async">
+    </figure>
+    <div class="about-copy">
+      <span class="label">About</span>
       <h2 class="section-title">Hi, I'm Jessica Waldron.</h2>
       <p>I'm a multi-pen-name romance author and AI educator. I built The Invisible Pen because the authors I kept meeting — smart, seasoned storytellers — were being told AI was either magic or cheating, and nobody was showing them the honest middle: a tool that amplifies a voice you've spent decades developing.</p>
       <p>Everything I teach comes from my own working process — the same prompts, style sheets, and project structures I use across my own pen names. If it doesn't survive contact with a real manuscript, I don't teach it.</p>
+      <blockquote class="pullquote">"You bring the storytelling instinct. The pen should be invisible."</blockquote>
     </div>
-    <blockquote class="pullquote">"You bring the storytelling instinct. The pen should be invisible."</blockquote>
   </div>
 </section>
 
